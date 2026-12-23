@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Assinar · Areias de Bombinhas</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="Contrato da sua estadia"><meta property="og:description" content="Areias de Bombinhas: leia e assine por aqui."><meta property="og:site_name" content="Areias de Bombinhas"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Assinar · Areias de Bombinhas</title>
 <style>
 @font-face{font-family:Titulo;src:url(display.ttf)}@font-face{font-family:Texto;src:url(body.ttf)}@font-face{font-family:Assinatura;src:url(assinatura.ttf)}
 *{box-sizing:border-box}html{background:#1E4A55}body{margin:0;min-height:100dvh;background:#F4EEE4;color:#22302F;font-family:Texto,Georgia,serif;font-size:18px;line-height:1.5}
@@ -34,7 +34,7 @@ const selo='<svg class="selo" viewBox="-50 -50 100 100" fill="none" stroke="#B89
 function fim(nome){$("#m").innerHTML='<div class="fim" role="status">'+selo+'<p class="marca">AREIAS DE BOMBINHAS</p><h1>Assinado</h1><div class="linha"><span id="ass"></span></div><p class="leg"></p><p>Obrigada! A assinatura já foi enviada. Boa estadia em Bombinhas.</p></div>';$("#ass").textContent=nome;$(".leg").textContent="em "+new Date().toLocaleDateString("pt-BR");ajusta();scrollTo(0,0)}
 function ajusta(){const a=$("#ass");if(!a)return;let t=46;a.style.fontSize=t+"px";while(a.offsetWidth>a.parentNode.clientWidth&&t>16)a.style.fontSize=--t+"px"}
 const lembra=v=>{try{if(v===undefined)return localStorage.getItem("ass-"+cod);localStorage.setItem("ass-"+cod,v)}catch(e){}};
-if(!cod||!i||!f||!g)$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>Link incompleto</h1><p>Abra de novo pelo botão do e-mail que você recebeu.</p>';
+if(!cod||!i||!f||!g)$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>Link incompleto</h1><p>Copie o link inteiro da mensagem que você recebeu e abra de novo.</p>';
 else if(lembra())fim(lembra());
 else{
  $("#m").classList.add("largo");$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>'+doc[1]+'</h1><p class="sub">'+i+' a '+f+'</p><iframe class="doc" title="'+doc[1]+'" src="https://drive.google.com/file/d/'+g+'/preview" allow="autoplay"></iframe><a class="abrir" href="https://drive.google.com/file/d/'+g+'/view" target="_blank" rel="noopener">Abrir em tela cheia</a><form id="f"><label for="n">Escreva seu nome completo</label><input id="n" name="n" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="done"><div class="linha" aria-hidden="true"><span id="ass"></span></div><p class="leg">Sua assinatura</p><p class="aceite">Ao assinar, confirmo que li '+doc[0]+' acima e concordo com o conteúdo.</p><button id="b" disabled>Assinar</button><p class="erro" id="e" role="alert"></p></form>';
