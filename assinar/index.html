@@ -3,11 +3,14 @@
 <style>
 @font-face{font-family:Titulo;src:url(display.ttf)}@font-face{font-family:Texto;src:url(body.ttf)}@font-face{font-family:Assinatura;src:url(assinatura.ttf)}
 *{box-sizing:border-box}html{background:#1E4A55}body{margin:0;min-height:100dvh;background:#F4EEE4;color:#22302F;font-family:Texto,Georgia,serif;font-size:18px;line-height:1.5}
-.topo{height:38.2dvh;min-height:240px;max-height:420px;background:#1E4A55 url(topo.svg) center bottom/cover no-repeat}
+.topo{height:23.6dvh;min-height:150px;max-height:300px;background:#1E4A55 url(topo.svg) center bottom/cover no-repeat}
 main{max-width:520px;margin:0 auto;padding:29px 26px calc(47px + env(safe-area-inset-bottom));text-align:center}
 .marca{font-family:Titulo,Georgia,serif;font-size:15px;letter-spacing:.24em;color:#8A6F49;margin:0}
 h1{font-family:Titulo,Georgia,serif;font-weight:400;font-size:34px;line-height:1.15;color:#1E4A55;margin:11px 0 7px}
-p{margin:0}.sub{color:#55625F;margin-bottom:29px}
+p{margin:0}.sub{color:#55625F;margin-bottom:18px}
+.doc{display:block;width:100%;height:61.8dvh;min-height:420px;border:1px solid #D8C9AF;border-radius:14px;background:#fff;margin:0 0 7px}
+.abrir{display:block;font-size:15px;color:#1E4A55;margin-bottom:29px}
+main.largo{max-width:760px}
 label{display:block;font-size:16px;color:#1E4A55;margin-bottom:7px}
 input{width:100%;border:1px solid #D8C9AF;background:#fff;border-radius:14px;padding:14px 16px;font:inherit;font-size:19px;color:#22302F;text-align:center}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #C49A5C;outline-offset:2px}
@@ -26,15 +29,15 @@ button:disabled{background:#8FA5A8;cursor:default}
 <main id="m"></main>
 <script>
 const DESTINO="df10a855256266116b18b54893fac5be",$=s=>document.querySelector(s),q=new URLSearchParams(location.hash.slice(1));
-const cod=/^BOMB[A-Z0-9]{7}$/.test(q.get("c")||"")?q.get("c"):"",dt=k=>/^\d{4}-\d{2}-\d{2}$/.test(q.get(k)||"")?q.get(k).split("-").reverse().join("/"):"",i=dt("i"),f=dt("f"),doc=q.get("d")==="o"?["os documentos","Documentos da sua estadia"]:["o contrato","Contrato da sua estadia"];
+const g=/^[\w-]{10,80}$/.test(q.get("g")||"")?q.get("g"):"",cod=/^BOMB[A-Z0-9]{7}$/.test(q.get("c")||"")?q.get("c"):"",dt=k=>/^\d{4}-\d{2}-\d{2}$/.test(q.get(k)||"")?q.get(k).split("-").reverse().join("/"):"",i=dt("i"),f=dt("f"),doc=q.get("d")==="o"?["os documentos","Documentos da sua estadia"]:["o contrato","Contrato da sua estadia"];
 const selo='<svg class="selo" viewBox="-50 -50 100 100" fill="none" stroke="#B89B72" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="-31" y="-31" width="62" height="62"/><rect x="-31" y="-31" width="62" height="62" transform="rotate(45)"/><path d="M-13 1l9 9 18-20" stroke="#1E4A55" stroke-width="5" stroke-linecap="round"/></svg>';
 function fim(nome){$("#m").innerHTML='<div class="fim" role="status">'+selo+'<p class="marca">AREIAS DE BOMBINHAS</p><h1>Assinado</h1><div class="linha"><span id="ass"></span></div><p class="leg"></p><p>Obrigada! A assinatura já foi enviada. Boa estadia em Bombinhas.</p></div>';$("#ass").textContent=nome;$(".leg").textContent="em "+new Date().toLocaleDateString("pt-BR");ajusta();scrollTo(0,0)}
 function ajusta(){const a=$("#ass");if(!a)return;let t=46;a.style.fontSize=t+"px";while(a.offsetWidth>a.parentNode.clientWidth&&t>16)a.style.fontSize=--t+"px"}
 const lembra=v=>{try{if(v===undefined)return localStorage.getItem("ass-"+cod);localStorage.setItem("ass-"+cod,v)}catch(e){}};
-if(!cod||!i||!f)$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>Link incompleto</h1><p>Abra de novo pelo botão do e-mail que você recebeu.</p>';
+if(!cod||!i||!f||!g)$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>Link incompleto</h1><p>Abra de novo pelo botão do e-mail que você recebeu.</p>';
 else if(lembra())fim(lembra());
 else{
- $("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>'+doc[1]+'</h1><p class="sub">'+i+' a '+f+'</p><form id="f"><label for="n">Escreva seu nome completo</label><input id="n" name="n" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="done"><div class="linha" aria-hidden="true"><span id="ass"></span></div><p class="leg">Sua assinatura</p><p class="aceite">Ao assinar, confirmo que li '+doc[0]+' que recebi em PDF no e-mail e concordo com o conteúdo.</p><button id="b" disabled>Assinar</button><p class="erro" id="e" role="alert"></p></form>';
+ $("#m").classList.add("largo");$("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>'+doc[1]+'</h1><p class="sub">'+i+' a '+f+'</p><iframe class="doc" title="'+doc[1]+'" src="https://drive.google.com/file/d/'+g+'/preview" allow="autoplay"></iframe><a class="abrir" href="https://drive.google.com/file/d/'+g+'/view" target="_blank" rel="noopener">Abrir em tela cheia</a><form id="f"><label for="n">Escreva seu nome completo</label><input id="n" name="n" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="done"><div class="linha" aria-hidden="true"><span id="ass"></span></div><p class="leg">Sua assinatura</p><p class="aceite">Ao assinar, confirmo que li '+doc[0]+' acima e concordo com o conteúdo.</p><button id="b" disabled>Assinar</button><p class="erro" id="e" role="alert"></p></form>';
  const n=$("#n"),limpo=()=>n.value.replace(/\s+/g," ").trim(),ok=()=>limpo().split(" ").filter(x=>x.length>1).length>1;
  n.oninput=()=>{$("#ass").textContent=limpo();$("#b").disabled=!ok();ajusta()};
  $("#f").onsubmit=async ev=>{ev.preventDefault();if(!ok()||$("#b").disabled)return;const nome=limpo(),b=$("#b");b.disabled=true;b.textContent="Enviando… até 1 minuto";$("#e").textContent="";
