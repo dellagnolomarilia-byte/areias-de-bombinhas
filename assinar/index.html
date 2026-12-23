@@ -25,7 +25,7 @@ button:disabled{background:#8FA5A8;cursor:default}
 <div class="topo" role="img" aria-label="Janela em arco com vista para o mar"></div>
 <main id="m"></main>
 <script>
-const DESTINO="__DESTINO__",$=s=>document.querySelector(s),q=new URLSearchParams(location.hash.slice(1));
+const DESTINO="df10a855256266116b18b54893fac5be",$=s=>document.querySelector(s),q=new URLSearchParams(location.hash.slice(1));
 const cod=/^BOMB[A-Z0-9]{7}$/.test(q.get("c")||"")?q.get("c"):"",dt=k=>/^\d{4}-\d{2}-\d{2}$/.test(q.get(k)||"")?q.get(k).split("-").reverse().join("/"):"",i=dt("i"),f=dt("f"),doc=q.get("d")==="o"?["os documentos","Documentos da sua estadia"]:["o contrato","Contrato da sua estadia"];
 const selo='<svg class="selo" viewBox="-50 -50 100 100" fill="none" stroke="#B89B72" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="-31" y="-31" width="62" height="62"/><rect x="-31" y="-31" width="62" height="62" transform="rotate(45)"/><path d="M-13 1l9 9 18-20" stroke="#1E4A55" stroke-width="5" stroke-linecap="round"/></svg>';
 function fim(nome){$("#m").innerHTML='<div class="fim" role="status">'+selo+'<p class="marca">AREIAS DE BOMBINHAS</p><h1>Assinado</h1><div class="linha"><span id="ass"></span></div><p class="leg"></p><p>Obrigada! A assinatura já foi enviada. Boa estadia em Bombinhas.</p></div>';$("#ass").textContent=nome;$(".leg").textContent="em "+new Date().toLocaleDateString("pt-BR");ajusta();scrollTo(0,0)}
@@ -37,8 +37,8 @@ else{
  $("#m").innerHTML='<p class="marca">AREIAS DE BOMBINHAS</p><h1>'+doc[1]+'</h1><p class="sub">'+i+' a '+f+'</p><form id="f"><label for="n">Escreva seu nome completo</label><input id="n" name="n" autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="done"><div class="linha" aria-hidden="true"><span id="ass"></span></div><p class="leg">Sua assinatura</p><p class="aceite">Ao assinar, confirmo que li '+doc[0]+' que recebi em PDF no e-mail e concordo com o conteúdo.</p><button id="b" disabled>Assinar</button><p class="erro" id="e" role="alert"></p></form>';
  const n=$("#n"),limpo=()=>n.value.replace(/\s+/g," ").trim(),ok=()=>limpo().split(" ").filter(x=>x.length>1).length>1;
  n.oninput=()=>{$("#ass").textContent=limpo();$("#b").disabled=!ok();ajusta()};
- $("#f").onsubmit=async ev=>{ev.preventDefault();if(!ok()||$("#b").disabled)return;const nome=limpo(),b=$("#b");b.disabled=true;b.textContent="Enviando…";$("#e").textContent="";
-  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),60000);const r=await fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"✓ Assinado por "+nome+" · "+cod,_template:"box",Assinatura:nome,Estadia:i+" a "+f,Aceite:"Li "+doc[0]+" e concordo com o conteúdo.",Código:cod})});clearTimeout(t);const j=await r.json().catch(()=>({}));
+ $("#f").onsubmit=async ev=>{ev.preventDefault();if(!ok()||$("#b").disabled)return;const nome=limpo(),b=$("#b");b.disabled=true;b.textContent="Enviando… até 1 minuto";$("#e").textContent="";
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),120000);const r=await fetch("https://formsubmit.co/ajax/"+DESTINO,{method:"POST",signal:c.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"✓ Assinado por "+nome+" · "+cod,_template:"box",Assinatura:nome,Estadia:i+" a "+f,Aceite:"Li "+doc[0]+" e concordo com o conteúdo.",Código:cod})});clearTimeout(t);const j=await r.json().catch(()=>({}));
    if(!r.ok||String(j.success)!=="true")throw 0;lembra(nome);fim(nome)}
   catch(e){b.disabled=false;b.textContent="Assinar";$("#e").textContent="Não consegui enviar. Confira a internet e toque de novo."}}}
 document.fonts&&document.fonts.ready.then(ajusta);
